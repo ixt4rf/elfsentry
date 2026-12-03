@@ -34,5 +34,4 @@ ByteReader::ByteReader(const std::filesystem::path& path) {
 	// if bad read
 	if (!file)
 		throw std::runtime_error("invalid read for file: " + path.string());
-
 }
