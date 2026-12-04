@@ -6,9 +6,20 @@
 #include <iterator>
 #include <ostream>
 
-int main() {
+int main(int argc, char* argv[]) {
+	if(argc<2){
+		std::cout<<"Not enough arguments. Usage: ./elfsentry {path}\n";
+		return 1;
+	}
+	if(argc>2){
+		std::cout<<"Too many arguments. Usage: ./elfsentry {path}\n";
+		return 1;
+	}
+
 	try {
-		ByteReader reader("/bin/ls");
+		// ByteReader reader("/bin/ls");
+		ByteReader reader(argv[1]);
+		
 		std::cout << "size: " << reader.size() << '\n';
 
 		std::cout << "Elf magic:" << std::hex;
