@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="elfsentry" width="600">
+  <img src="assets/banner.png" alt="elfsentry" width="600">
 </p>
 
 A C++20 console tool for analyzing Linux ELF executables and process memory.
