@@ -4,6 +4,7 @@
 #include <exception>
 #include <iostream>
 #include <ostream>
+#include <span>
 
 int main(int argc, char* argv[]) {
 	if (argc != 2) {
@@ -24,6 +25,7 @@ int main(int argc, char* argv[]) {
 		std::cout << "\nMachine: " << reader.read<std::uint16_t>(elf64::kMachineOffset);
 		std::cout << "\nEntry point: 0x" << reader.read<std::uint64_t>(elf64::kEntryOffset);
 		std::cout << std::dec << '\n';
+
 		return 0;
 
 	} catch (const std::exception& e) {

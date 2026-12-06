@@ -1,14 +1,13 @@
 #pragma once
 
-#include <concepts>
 #include <cstddef>
 #include <cstring>
-#include <exception>
 #include <filesystem>
 #include <stdexcept>
 #include <string>
 #include <type_traits>
 #include <vector>
+#include <span>
 
 class OutOfBounds : public std::runtime_error {
 	using std::runtime_error::runtime_error;
@@ -35,6 +34,8 @@ public:
 		std::memcpy(&ret, data_.data() + offset, sizeof(T));
 		return ret;
 	}
+
+	std::span<const std::byte> span(std::size_t offset, std::size_t length) const;
 
 private:
 	std::vector<std::byte> data_;
