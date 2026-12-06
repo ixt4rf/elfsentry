@@ -3,23 +3,17 @@
 #include <cstdint>
 #include <exception>
 #include <iostream>
-#include <iterator>
 #include <ostream>
 
 int main(int argc, char* argv[]) {
-	if(argc<2){
-		std::cout<<"Not enough arguments. Usage: ./elfsentry {path}\n";
-		return 1;
-	}
-	if(argc>2){
-		std::cout<<"Too many arguments. Usage: ./elfsentry {path}\n";
+	if (argc != 2) {
+		std::cerr << "Usage: " << argv[0] << " <path>\n";
 		return 1;
 	}
 
 	try {
-		// ByteReader reader("/bin/ls");
 		ByteReader reader(argv[1]);
-		
+
 		std::cout << "size: " << reader.size() << '\n';
 
 		std::cout << "Elf magic:" << std::hex;
@@ -30,11 +24,10 @@ int main(int argc, char* argv[]) {
 		std::cout << "\nMachine: " << reader.read<std::uint16_t>(elf64::kMachineOffset);
 		std::cout << "\nEntry point: 0x" << reader.read<std::uint64_t>(elf64::kEntryOffset);
 		std::cout << std::dec << '\n';
+		return 0;
 
-		// test bad offset
-		std::cout<<"\nBad read: "<<reader.read<std::uint32_t>(reader.size()+10);
 	} catch (const std::exception& e) {
 		std::cerr << "error: " << e.what() << '\n';
-		// return 1;
+		return 1;
 	}
 }
