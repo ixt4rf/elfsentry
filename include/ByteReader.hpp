@@ -37,6 +37,8 @@ public:
 
 	std::span<const std::byte> span(std::size_t offset, std::size_t length) const;
 
+	std::string readString(std::size_t offset) const;
+
 private:
 	std::vector<std::byte> data_;
 };

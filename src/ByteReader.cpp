@@ -1,4 +1,5 @@
 #include "ByteReader.hpp"
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
@@ -42,6 +43,23 @@ std::span<const std::byte> ByteReader::span(std::size_t offset, std::size_t leng
 		                  std::to_string(length) + ")" +
 		                  ", file size: " + std::to_string(data_.size()));
 	}
-	
-	return std::span<const std::byte>(data_.data()+offset, length);
+
+	return std::span<const std::byte>(data_.data() + offset, length);
+}
+
+std::string ByteReader::readString(std::size_t offset) const {
+
+	if (offset > data_.size()) {
+		throw OutOfBounds("Invalid offset");
+	}
+	const char* data_ptr = reinterpret_cast<const char*>(data_.data() + offset);
+	std::size_t size = 0;
+	while (offset + size < data_.size() && *(data_ptr + size) != 0) {
+		size++;
+	}
+	if (offset + size >= data_.size()) {
+		throw OutOfBounds("Malformed string, reached file end");
+	}
+
+	return std::string(data_ptr, size);
 }

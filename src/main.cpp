@@ -4,7 +4,6 @@
 #include <exception>
 #include <iostream>
 #include <ostream>
-#include <span>
 
 int main(int argc, char* argv[]) {
 	if (argc != 2) {
