@@ -9,7 +9,7 @@ A learning project, in an early stage.
 
 Works now:
 
-- Bounds-checked reading of a file given on the command line
+- Bounds-checked byte reader: typed reads, sub-range views and null-terminated strings
 - Printing its ELF magic, type, machine and entry point (no ELF validation yet)
 
 Planned:
